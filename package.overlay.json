@@ -1,0 +1,13 @@
+{
+  "description": "TypeScript Terraform Provider SDK by entropitor, packaged for installing from git",
+  "repository": "github:chaotic-ground/terraform-provider-sdk-ts",
+  "dependencies": {
+    "@entropitor/hashicorp-plugin": "github:chaotic-ground/hashicorp-plugin-ts#v0.1.0",
+    "@bufbuild/protobuf": "^2.6.3",
+    "@connectrpc/connect": "^2.0.4"
+  },
+  "devDependencies": {
+    "@tsconfig/strictest": "^2.0.5",
+    "@types/node": "^24.3.0"
+  }
+}
