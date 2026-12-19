@@ -15,7 +15,7 @@ jobs:
       contents: write
       issues: write
     outputs:
-      changed: ${{ steps.merge.outputs.changed }}
+      changed: ${{ steps.merge.outputs.changed || steps.deps.outputs.changed }}
     env:
       UPSTREAM_REPO: https://github.com/entropitor/terraform-providers.git
       UPSTREAM_PATH: libs/terraform-provider-sdk
@@ -39,14 +39,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch --quiet "$RUNNER_TEMP/upstream" HEAD
           git push --force origin FETCH_HEAD:refs/heads/upstream
           if git merge-base --is-ancestor FETCH_HEAD HEAD; then
             echo "Already up to date."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git merge --no-edit -m "chore: merge upstream" FETCH_HEAD; then
             title="Upstream merge conflict"
             if [ -z "$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[].number')" ]; then
@@ -55,8 +55,27 @@ jobs:
             fi
             exit 1
           fi
-          git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Update hashicorp-plugin
+        id: deps
+        run: |
+          latest=$(git ls-remote --tags --refs https://github.com/chaotic-ground/hashicorp-plugin-ts 'refs/tags/v*' \
+            | sed 's#.*refs/tags/##' | sort -V | tail -n 1)
+          current=$(jq -r '.dependencies["@entropitor/hashicorp-plugin"]' package.overlay.json | sed 's/.*#//')
+          if [ -z "$latest" ] || [ "$latest" = "$current" ]; then
+            echo "hashicorp-plugin is up to date."
+            exit 0
+          fi
+          jq --arg spec "github:chaotic-ground/hashicorp-plugin-ts#$latest" \
+            '.dependencies["@entropitor/hashicorp-plugin"] = $spec' package.overlay.json > "$RUNNER_TEMP/overlay.json"
+          mv "$RUNNER_TEMP/overlay.json" package.overlay.json
+          git commit --quiet --all -m "fix(deps): update hashicorp-plugin to $latest"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Push
+        if: steps.merge.outputs.changed == 'true' || steps.deps.outputs.changed == 'true'
+        run: git push origin HEAD:main
 
   release:
     needs: sync

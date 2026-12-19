@@ -16,7 +16,7 @@ pnpm add @entropitor/terraform-provider-sdk@github:chaotic-ground/terraform-prov
 
 The package keeps its upstream name, `@entropitor/terraform-provider-sdk`, so code written against upstream works unchanged.
 
-It depends on [hashicorp-plugin-ts](https://github.com/chaotic-ground/hashicorp-plugin-ts), which is installed from git the same way.
+It depends on [hashicorp-plugin-ts](https://github.com/chaotic-ground/hashicorp-plugin-ts), which is installed from git the same way. The daily sync moves that dependency to the newest `vX.Y.Z` tag of hashicorp-plugin-ts, which leads to a new release here.
 
 ## Runtime warning
 
