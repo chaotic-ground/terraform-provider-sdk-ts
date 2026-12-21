@@ -6,12 +6,12 @@ This repository is an unofficial, automatically synced copy of `libs/terraform-p
 
 ## Install
 
-Releases are tags named `vX.Y.Z`. Each tag holds the compiled `dist/`, so nothing is built at install time. The version numbers are this mirror's own and unrelated to upstream, which publishes no versions.
+Releases are tags named `vX.Y.Z`. Each tag holds the compiled `dist/`, so nothing is built at install time. Pick the newest `vX.Y.Z` from the [tags](https://github.com/chaotic-ground/terraform-provider-sdk-ts/tags). The `source-vX.Y.Z` tags there mark the release commits on `main` and hold no `dist/`. The version numbers are this mirror's own and unrelated to upstream, which publishes no versions.
 
 ```sh
-npm install @entropitor/terraform-provider-sdk@github:chaotic-ground/terraform-provider-sdk-ts#v0.1.0
+npm install @entropitor/terraform-provider-sdk@github:chaotic-ground/terraform-provider-sdk-ts#v0.1.1
 # or
-pnpm add @entropitor/terraform-provider-sdk@github:chaotic-ground/terraform-provider-sdk-ts#v0.1.0
+pnpm add @entropitor/terraform-provider-sdk@github:chaotic-ground/terraform-provider-sdk-ts#v0.1.1
 ```
 
 The package keeps its upstream name, `@entropitor/terraform-provider-sdk`, so code written against upstream works unchanged.
