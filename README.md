@@ -32,7 +32,7 @@ Upstream files are not modified. This repository only adds files:
 
 - `package.overlay.json` and `scripts/package.mjs`, which turn the upstream `package.json` into an installable one on release: a version, `exports` and `types`, the runtime dependencies that the upstream monorepo hoisted, and git URLs instead of `workspace:` dependencies.
 - `tsconfig.build.json`, a standalone version of the upstream monorepo's TypeScript settings.
-- `scripts/check.sh`, the workflows, the release-please files and this README.
+- `scripts/build.sh`, `scripts/check.sh`, the workflows, the release-please files and this README.
 
 ## License
 
